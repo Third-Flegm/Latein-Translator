@@ -2,75 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Latin Search</title>
+<title>Latin Dictionary Search</title>
+
 <style>
   body {
     font-family: Arial, sans-serif;
-    max-width: 600px;
-    margin: 60px auto;
-    text-align: center;
-  }
-
-  input {
-    width: 80%;
-    padding: 10px;
-    font-size: 16px;
-  }
-
-  .result {
-    margin-top: 20px;
-    font-size: 18px;
-    white-space: pre-wrap;
-  }
-
-  .hint {
-    color: gray;
-    font-size: 13px;
-  }
-</style>
-</head>
-<body>
-
-<h2>Latin Word Search</h2>
-<input id="search" placeholder="Enter Latin word (e.g. videre, vides)" />
-<div class="hint">Try: videre → sehen | vides → du siehst</div>
-
-<div class="result" id="result"></div>
-
-<script>
-// "Database" (your JSON-style data)
-const latinData = {
-  videre: {
-    translation: "sehen",
-    forms: {
-      vides: "2. pers sg. Präs. Aktiv: du siehst"
-    }
-  }
-};
-
-function searchWord(word) {
-  const input = word.toLowerCase().trim();
-
-  // 1. Check base form
-  if (latinData[input]) {
-    return `${input} → ${latinData[input].translation}`;
-  }
-
-  // 2. Check grammar forms
-  for (const base in latinData) {
-    const forms = latinData[base].forms;
-    if (forms && forms[input]) {
-      return `${forms[input]}\n(Base: ${base} → ${latinData[base].translation})`;
-    }
-  }
-
-  return "No match found.";
-}
-
-document.getElementById("search").addEventListener("input", (e) => {
-  document.getElementById("result").textContent = searchWord(e.target.value);
-});
-</script>
-
-</body>
-</html>
+    max-width: 650px;
+    margin
